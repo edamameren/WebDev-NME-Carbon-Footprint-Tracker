@@ -20,7 +20,8 @@ The activity form reads `public.emission_factors`, seeded from EPA's [2025 GHG
 Emission Factors Hub](https://www.epa.gov/climateleadership/ghg-emission-factors-hub).
 Waste display names are curated separately from the raw WARM import.
 `Mixed plastics - recycled` uses EPA Table 9's mixed-plastics factor; it is a
-proxy and is not specific to plastic bottles.
+proxy and is not specific to plastic bottles. The app offers the recycled
+mixed-plastics factor, not the combusted option.
 
 ## EPA WARM v16 emission factors
 
