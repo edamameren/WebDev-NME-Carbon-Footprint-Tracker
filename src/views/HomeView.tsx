@@ -1,4 +1,5 @@
 import type { HabitLog } from '../types/footprint';
+import { categoryLabel } from '../utils/categoryLabel';
 
 interface HomeViewProps {
   logs: HabitLog[];
@@ -49,7 +50,7 @@ export function HomeView({ logs }: HomeViewProps) {
                 <div className="activity-copy">
                   <p className="activity-title">{log.description}</p>
                   <span className={`category-tag category-tag--${categoryClass(log.category)}`}>
-                    {log.category}
+                    {categoryLabel(log.category)}
                   </span>
                 </div>
                 <span className="activity-value">{log.co2Kg} kg CO₂e</span>

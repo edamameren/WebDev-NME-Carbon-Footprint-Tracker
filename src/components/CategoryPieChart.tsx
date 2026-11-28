@@ -6,6 +6,7 @@ const CATEGORY_COLORS = new Map([
   ['Transport', '#659bb3'],
   ['Energy', '#d2a24d'],
   ['Diet', '#6a9c6d'],
+  ['Food', '#6a9c6d'],
   ['Waste', '#927fb6'],
 ]);
 

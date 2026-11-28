@@ -1,4 +1,5 @@
 import type { HabitLog } from '../types/footprint';
+import { categoryLabel } from './categoryLabel';
 
 export interface CategoryTotal {
   category: string;
@@ -9,8 +10,9 @@ export function aggregateCo2ByCategory(logs: HabitLog[]): CategoryTotal[] {
   const totals = new Map<string, number>();
 
   for (const log of logs) {
-    const current = totals.get(log.category) ?? 0;
-    totals.set(log.category, current + log.co2Kg);
+    const category = categoryLabel(log.category);
+    const current = totals.get(category) ?? 0;
+    totals.set(category, current + log.co2Kg);
   }
 
   return Array.from(totals.entries())

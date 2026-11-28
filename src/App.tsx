@@ -117,8 +117,8 @@ export function App() {
         category: log.category,
         description: log.description,
         co2_kg: log.co2Kg,
-        factor_id: log.factorId,
-        quantity: log.quantity,
+        factor_id: log.factorId ?? null,
+        quantity: log.quantity ?? null,
       })
       .select(LOG_COLUMNS)
       .single();

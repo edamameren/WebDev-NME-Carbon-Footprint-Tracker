@@ -22,6 +22,49 @@ the migrations. In the hosted Supabase project's **Authentication** settings,
 enable anonymous sign-ins because the app uses anonymous authentication for
 personal activity logs.
 
+## Meal photo estimates
+
+The Food option in **Log a daily habit** uses the Supabase Edge Function
+`estimate-meal-carbon` and OpenAI's `gpt-4o-mini` vision model. The model
+identifies visible ingredients, estimates portions, and returns an approximate
+meal footprint. This is a prototype estimate, not a measured or independently
+verified lifecycle assessment. Users review the result before saving it.
+
+### Configure the OpenAI key securely
+
+1. Create an OpenAI API key in your OpenAI account.
+2. In your Supabase project dashboard, open **Edge Functions > Secrets** and
+   add a secret named `OPENAI_API_KEY` with that key as its value.
+3. Do not put this key in `.env`, `VITE_*` variables, frontend code, or a
+   committed file. The function reads it server-side from `Deno.env`.
+4. Link the Supabase CLI to your project if you have not already, then deploy:
+
+   ```sh
+   supabase link --project-ref <your-project-ref>
+   supabase functions deploy estimate-meal-carbon
+   ```
+
+The function requires a valid Supabase user session (`verify_jwt = true` in
+`supabase/config.toml`); the app's anonymous sign-in session is sufficient.
+`SUPABASE_URL` and `SUPABASE_ANON_KEY` are provided to deployed Supabase
+functions automatically. The `supabase/migrations/20261127190000_limit_meal_estimates.sql`
+migration also adds a server-enforced limit of 10 analyses per account per day;
+apply it with `supabase db push` before using the function.
+
+### Photo privacy
+
+- The user must accept a clear consent checkbox before the photo is sent.
+- The browser resizes the photo to at most 1024 pixels, converts it to JPEG,
+  and strips embedded metadata before sending it.
+- The photo is sent through the authenticated Supabase function to OpenAI for
+  that request. The app does not upload it to Supabase Storage or save it in
+  the database. Only the ingredient summary and estimated total are saved if
+  the user chooses to add the entry.
+- OpenAI's API data-handling and retention terms apply to images sent for
+  analysis. Review the current provider terms before enabling this feature for
+  real users; do not describe the provider-side copy as zero-retention.
+- The function does not log request bodies or return provider error bodies.
+
 ## Deploying to Vercel
 
 Vercel does not read your local `.env` file. In your Vercel project, open

@@ -15,6 +15,6 @@ export interface EmissionFactor {
 }
 
 export type NewHabitLog = Pick<HabitLog, 'category' | 'description' | 'co2Kg'> & {
-  factorId: string;
-  quantity: number;
+  factorId?: string | null;
+  quantity?: number | null;
 };
