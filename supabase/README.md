@@ -14,6 +14,14 @@ supabase db push
 In the hosted project's **Authentication** settings, also enable anonymous
 sign-ins; the app uses anonymous authentication for personal activity logs.
 
+## Waste activity factors
+
+The activity form reads `public.emission_factors`, seeded from EPA's [2025 GHG
+Emission Factors Hub](https://www.epa.gov/climateleadership/ghg-emission-factors-hub).
+Waste display names are curated separately from the raw WARM import.
+`Mixed plastics - recycled` uses EPA Table 9's mixed-plastics factor; it is a
+proxy and is not specific to plastic bottles.
+
 ## EPA WARM v16 emission factors
 
 The migration `migrations/20261026194000_import_warm_v16_emission_factors.sql`
