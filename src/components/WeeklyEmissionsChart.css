@@ -1,0 +1,66 @@
+.weekly-emissions-chart {
+  display: grid;
+  gap: 12px;
+}
+
+.weekly-emissions-chart__summary {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 5px 16px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.weekly-emissions-chart__summary p:last-child {
+  color: #355f43;
+  font-weight: 700;
+}
+
+.weekly-emissions-chart__scroll {
+  max-width: 100%;
+  overflow-x: auto;
+  padding-bottom: 5px;
+}
+
+.weekly-emissions-chart__scroll:focus-visible {
+  outline: 2px solid #75a583;
+  outline-offset: 3px;
+}
+
+.weekly-emissions-chart__svg {
+  display: block;
+  max-width: none;
+  overflow: visible;
+}
+
+.weekly-emissions-chart__gridline {
+  stroke: #e1e9e1;
+  stroke-width: 1;
+}
+
+.weekly-emissions-chart__tick,
+.weekly-emissions-chart__week-label,
+.weekly-emissions-chart__axis-label {
+  fill: #53645a;
+  font-family: 'Avenir Next', Avenir, 'Segoe UI', sans-serif;
+  font-size: 11px;
+}
+
+.weekly-emissions-chart__week-label {
+  font-size: 10px;
+}
+
+.weekly-emissions-chart__axis-label {
+  font-size: 11px;
+  font-weight: 650;
+}
+
+.weekly-emissions-chart__bar {
+  fill: #548c6a;
+  transition: fill 150ms ease;
+}
+
+.weekly-emissions-chart__bar:hover {
+  fill: #326f59;
+}

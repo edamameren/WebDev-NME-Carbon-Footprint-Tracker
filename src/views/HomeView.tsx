@@ -170,7 +170,7 @@ export function HomeView({ logs }: HomeViewProps) {
           <form className="weekly-goal-form" onSubmit={saveWeeklyGoal}>
             <div className="form-field">
               <label htmlFor="weekly-goal-input">
-                Weekly goal <span className="optional-label">Optional</span>
+                Weekly goal (kg CO₂e) <span className="optional-label">Optional</span>
               </label>
               <div className="weekly-goal-input-wrap">
                 <input
@@ -178,6 +178,7 @@ export function HomeView({ logs }: HomeViewProps) {
                   type="number"
                   min="0.1"
                   step="0.1"
+                  inputMode="decimal"
                   required
                   value={goalInput}
                   onChange={(event) =>
@@ -186,7 +187,6 @@ export function HomeView({ logs }: HomeViewProps) {
                   aria-describedby="weekly-goal-guide"
                   placeholder="For example, 100"
                 />
-                <span>kg CO₂e</span>
               </div>
             </div>
             <div className="weekly-goal-actions">

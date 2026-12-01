@@ -273,6 +273,11 @@ h2 {
   box-shadow: var(--shadow-soft);
 }
 
+.weekly-goal-copy {
+  grid-column: 1;
+  grid-row: 1;
+}
+
 .weekly-goal-copy h2 {
   font-size: 24px;
 }
@@ -285,6 +290,8 @@ h2 {
 }
 
 .weekly-goal-guide {
+  grid-column: 2;
+  grid-row: 1 / span 2;
   padding: 17px;
   border: 1px solid #d7e5d8;
   border-radius: 12px;
@@ -363,29 +370,33 @@ h2 {
 }
 
 .weekly-goal-form {
-  display: grid;
-  grid-column: 1 / -1;
-  grid-template-columns: minmax(180px, 0.7fr) minmax(0, 1.3fr);
+  display: flex;
+  grid-column: 1;
+  grid-row: 2;
   align-items: end;
-  gap: 12px 18px;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.weekly-goal-form .form-field {
+  max-width: 260px;
+  flex: 1 1 200px;
 }
 
 .weekly-goal-input-wrap {
   position: relative;
+  max-width: 260px;
 }
 
 .weekly-goal-input-wrap input {
-  padding-right: 86px;
+  padding-right: 13px;
+  appearance: textfield;
 }
 
-.weekly-goal-input-wrap span {
-  position: absolute;
-  top: 50%;
-  right: 12px;
-  transform: translateY(-50%);
-  color: #4f6255;
-  font-size: 12px;
-  pointer-events: none;
+.weekly-goal-input-wrap input::-webkit-outer-spin-button,
+.weekly-goal-input-wrap input::-webkit-inner-spin-button {
+  margin: 0;
+  appearance: none;
 }
 
 .weekly-goal-actions {
@@ -405,7 +416,7 @@ h2 {
 }
 
 .weekly-goal-storage-message {
-  grid-column: 1 / -1;
+  flex-basis: 100%;
   color: #a55043;
   font-size: 12px;
 }
@@ -1081,6 +1092,10 @@ h2 {
   box-shadow: var(--shadow-soft);
 }
 
+.weekly-emissions-panel {
+  margin-top: 20px;
+}
+
 @keyframes page-arrive {
   from { opacity: 0; transform: translateY(7px); }
   to { opacity: 1; transform: translateY(0); }
@@ -1103,8 +1118,7 @@ h2 {
   .metric-card { min-height: 150px; padding: 21px 22px; }
   .metric-value { font-size: 36px; }
   .metric-value--status { font-size: 31px; }
-  .weekly-goal-panel { grid-template-columns: 1fr; gap: 17px; padding: 20px; }
-  .weekly-goal-form { grid-template-columns: 1fr; gap: 12px; }
+  .weekly-goal-panel { gap: 17px; padding: 20px; }
   .weekly-goal-actions { align-items: stretch; flex-direction: column; }
   .activity-section,
   .logged-section { margin-top: 40px; }
@@ -1120,6 +1134,13 @@ h2 {
   .habit-form--log { gap: 18px; }
   .impact-preview { min-height: 280px; padding: 24px; }
   .impact-preview-value { margin-top: 15px; }
+}
+
+@media (max-width: 900px) {
+  .weekly-goal-panel { grid-template-columns: 1fr; }
+  .weekly-goal-copy,
+  .weekly-goal-guide,
+  .weekly-goal-form { grid-column: 1; grid-row: auto; }
 }
 
 @media (max-width: 390px) {
