@@ -13,6 +13,7 @@ const PLOT_TOP = 18;
 const PLOT_BOTTOM = 246;
 const Y_AXIS_WIDTH = 58;
 const CHART_MIN_WIDTH = 720;
+const MAX_WEEKS = 20;
 
 function getWeekStart(date: string): string | null {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return null;
@@ -48,7 +49,7 @@ function buildWeeklyTotals(logs: HabitLog[], currentWeekStart: string): WeeklyTo
   for (let weekStart = firstWeek; weekStart <= currentWeekStart; weekStart = addWeek(weekStart)) {
     totals.push({ weekStart, totalKg: totalsByWeek.get(weekStart) ?? 0 });
   }
-  return totals;
+  return totals.slice(-MAX_WEEKS);
 }
 
 function formatWeekLabel(weekStart: string): string {
@@ -80,13 +81,11 @@ export function WeeklyEmissionsChart({ logs }: { logs: HabitLog[] }) {
   const plotWidth = chartWidth - Y_AXIS_WIDTH - 20;
   const slotWidth = plotWidth / weeklyTotals.length;
   const barWidth = Math.min(38, slotWidth * 0.62);
-  const scaleDescription = `0 to ${yAxisMax} kg CO₂e`;
 
   return (
     <div className="weekly-emissions-chart">
       <div className="weekly-emissions-chart__summary">
-        <p>Weeks run Monday through Sunday; the current week includes entries logged so far.</p>
-        <p>Y-axis scale: {scaleDescription}</p>
+        <p>Weeks run Monday through Sunday; showing up to the latest 20 weeks.</p>
       </div>
       <div
         className="weekly-emissions-chart__scroll"

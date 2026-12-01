@@ -12,11 +12,6 @@
   font-size: 12px;
 }
 
-.weekly-emissions-chart__summary p:last-child {
-  color: #355f43;
-  font-weight: 700;
-}
-
 .weekly-emissions-chart__scroll {
   max-width: 100%;
   overflow-x: auto;

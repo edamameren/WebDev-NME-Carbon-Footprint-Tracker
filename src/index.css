@@ -132,9 +132,36 @@ h2 {
   border-radius: 50%;
   background: linear-gradient(145deg, #eff8ed, #e0f0e5);
   color: var(--green);
+}
+
+.brand-mark__atom {
+  width: 30px;
+  height: 30px;
+  overflow: visible;
+}
+
+.brand-mark__bonds {
+  fill: none;
+  stroke: var(--green);
+  stroke-linecap: round;
+  stroke-width: 2.2;
+}
+
+.brand-mark__center {
+  fill: var(--green);
+}
+
+.brand-mark__carbon {
+  dominant-baseline: central;
+  fill: #fff;
   font-family: 'Avenir Next', Avenir, sans-serif;
-  font-size: 15px;
+  font-size: 11px;
   font-weight: 700;
+  text-anchor: middle;
+}
+
+.brand-mark__satellites {
+  fill: var(--green);
 }
 
 .nav-links {
@@ -1107,6 +1134,7 @@ h2 {
   .site-nav { width: min(100% - 32px, 1080px); min-height: 68px; gap: 12px; }
   .brand-link { gap: 8px; font-size: 17px; }
   .brand-mark { width: 30px; }
+  .brand-mark__atom { width: 26px; height: 26px; }
   .nav-links { gap: 2px; }
   .nav-link { padding: 8px 9px; font-size: 12px; }
   .page-content,

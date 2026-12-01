@@ -5,7 +5,19 @@ export function Navbar() {
     <header className="site-header">
       <nav className="site-nav" aria-label="Main navigation">
         <NavLink to="/" className="brand-link" aria-label="Carbon Grove home">
-          <span className="brand-mark" aria-hidden="true">C</span>
+          <span className="brand-mark" aria-hidden="true">
+            <svg className="brand-mark__atom" viewBox="0 0 36 36" focusable="false">
+              <path className="brand-mark__bonds" d="M18 18V4m0 14-12-8m12 8 12-8m-12 8v14" />
+              <circle className="brand-mark__center" cx="18" cy="18" r="8.5" />
+              <text className="brand-mark__carbon" x="18" y="18">C</text>
+              <g className="brand-mark__satellites">
+                <circle cx="18" cy="4" r="2.7" />
+                <circle cx="6" cy="10" r="2.7" />
+                <circle cx="30" cy="10" r="2.7" />
+                <circle cx="18" cy="32" r="2.7" />
+              </g>
+            </svg>
+          </span>
           <span>Carbon Grove</span>
         </NavLink>
         <div className="nav-links">
