@@ -1,5 +1,4 @@
 import { useEffect, useMemo, useState } from 'react';
-import { FunctionsHttpError } from '@supabase/supabase-js';
 import { getSupabaseClient } from '../lib/supabase';
 import type { EmissionFactor, HabitLog, NewHabitLog } from '../types/footprint';
 import { categoryLabel } from '../utils/categoryLabel';
@@ -20,6 +19,17 @@ interface MealEstimate {
   ingredients: MealIngredient[];
   totalKgCo2e: number;
   confidence: 'low' | 'medium' | 'high';
+}
+
+function isResponseContext(value: unknown): value is Pick<Response, 'status' | 'clone'> {
+  return (
+    typeof value === 'object' &&
+    value !== null &&
+    'status' in value &&
+    typeof value.status === 'number' &&
+    'clone' in value &&
+    typeof value.clone === 'function'
+  );
 }
 
 function isMealIngredient(value: unknown): value is MealIngredient {
@@ -62,14 +72,12 @@ function isMealEstimate(value: unknown): value is MealEstimate {
 }
 
 async function getFunctionErrorMessage(error: Error): Promise<string> {
-  if (!(error instanceof FunctionsHttpError) || !(error.context instanceof Response)) {
-    return error.message;
-  }
+  const context = 'context' in error ? error.context : null;
+  if (!isResponseContext(context)) return error.message;
 
-  const response = error.context;
   let message: string | undefined;
   try {
-    const body: unknown = await response.clone().json();
+    const body: unknown = await context.clone().json();
     if (body && typeof body === 'object') {
       if ('error' in body && typeof body.error === 'string') message = body.error;
       else if ('message' in body && typeof body.message === 'string') message = body.message;
@@ -78,7 +86,7 @@ async function getFunctionErrorMessage(error: Error): Promise<string> {
     // Keep the HTTP status as a useful fallback for non-JSON responses.
   }
 
-  return message || `${error.message} (HTTP ${response.status})`;
+  return message || `${error.message} (HTTP ${context.status})`;
 }
 
 function categoryClass(category: string): string {
