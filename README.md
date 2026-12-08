@@ -4,7 +4,10 @@ This is the project.
 ## Configure Supabase
 
 Create a `.env` file in the project root (the same directory as `package.json`)
-and add your Supabase project's URL and anon/public key:
+from `.env.example`, then replace the placeholders with your Supabase project's
+URL and anon/public key. These values belong in `.env` for local development
+and in your hosting provider's environment settings for deployment; don't
+hardcode them into source files.
 
 ```env
 VITE_SUPABASE_URL=https://your-project-id.supabase.co
@@ -66,6 +69,10 @@ apply it with `supabase db push` before using the function.
 - The function does not log request bodies or return provider error bodies.
 
 ## Deploying to Vercel
+
+The included `vercel.json` builds the Vite app into `dist` and sends app routes
+back to the SPA entry point. The project requires Node.js 20.19 or newer, or
+22.12 or newer.
 
 Vercel does not read your local `.env` file. In your Vercel project, open
 **Settings > Environment Variables** and add these variables with the values

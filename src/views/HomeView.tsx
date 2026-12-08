@@ -98,9 +98,9 @@ export function HomeView({ logs }: HomeViewProps) {
   return (
     <main className="page-content">
       <section className="page-heading">
-        <p className="eyebrow">Your personal climate journal</p>
-        <h1>A lighter footprint, one day at a time.</h1>
-        <p className="page-intro">Small choices add up. Keep an eye on your habits and see where your impact comes from.</p>
+        <p className="eyebrow">Your impact, in focus</p>
+        <h1>A clearer view of your footprint.</h1>
+        <p className="page-intro">Track the everyday choices behind your emissions, and find the habits worth changing.</p>
       </section>
 
       <section className="metric-grid" aria-label="Your impact summary">

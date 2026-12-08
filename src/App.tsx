@@ -128,14 +128,34 @@ export function App() {
   };
 
   if (loading) {
-    return <p className="p-8 text-gray-600">Loading…</p>;
+    return (
+      <main className="app-status" aria-live="polite">
+        <section className="app-status-card">
+          <p className="eyebrow">Groundwork / Startup</p>
+          <h1>Connecting to your footprint.</h1>
+          <p className="page-intro">Loading your activity and emissions data.</p>
+        </section>
+      </main>
+    );
   }
 
   if (loadError) {
+    const missingSupabaseConfig = loadError.startsWith('Supabase is not configured.');
+
     return (
-      <p role="alert" className="p-8 text-red-600">
-        Could not load your data: {loadError}
-      </p>
+      <main className="app-status">
+        <section className="app-status-card" role="alert">
+          <p className="eyebrow">Groundwork / Connection</p>
+          <h1>One setup step left.</h1>
+          <p className="page-intro">Could not load your data: {loadError}</p>
+          {missingSupabaseConfig && (
+            <p className="app-status-note">
+              For Vercel, add <code>VITE_SUPABASE_URL</code> and <code>VITE_SUPABASE_ANON_KEY</code>
+              {' '}in Settings → Environment Variables, then redeploy.
+            </p>
+          )}
+        </section>
+      </main>
     );
   }
 

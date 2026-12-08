@@ -4,7 +4,7 @@ export function Navbar() {
   return (
     <header className="site-header">
       <nav className="site-nav" aria-label="Main navigation">
-        <NavLink to="/" className="brand-link" aria-label="Carbon Grove home">
+        <NavLink to="/" className="brand-link" aria-label="Groundwork home">
           <span className="brand-mark" aria-hidden="true">
             <svg className="brand-mark__atom" viewBox="0 0 36 36" focusable="false">
               <path className="brand-mark__bonds" d="M18 18V4m0 14-12-8m12 8 12-8m-12 8v14" />
@@ -18,7 +18,10 @@ export function Navbar() {
               </g>
             </svg>
           </span>
-          <span>Carbon Grove</span>
+          <span className="brand-copy">
+            <span className="brand-name">Groundwork</span>
+            <span className="brand-caption">Impact journal</span>
+          </span>
         </NavLink>
         <div className="nav-links">
           <NavLink to="/" end className={({ isActive }) => isActive ? 'nav-link nav-link--active' : 'nav-link'}>Overview</NavLink>

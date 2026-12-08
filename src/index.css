@@ -1190,3 +1190,566 @@ h2 {
     transition-duration: 0.01ms !important;
   }
 }
+
+:root {
+  font-family: 'DM Sans', 'Segoe UI', sans-serif;
+  color: #e8e7dc;
+  background: #101812;
+  --ink: #e8e7dc;
+  --muted: #b2b9ae;
+  --line: #354438;
+  --paper: #19251d;
+  --canvas: #101812;
+  --green: #96b197;
+  --green-deep: #bed0b7;
+  --green-soft: #26382b;
+  --coral: #ff8e69;
+  --gold: #f0bf67;
+  --blue: #73c3d0;
+  --violet: #ba9af3;
+  --shadow-soft: 0 18px 44px rgba(0, 0, 0, 0.16);
+  color-scheme: dark;
+}
+
+body {
+  background:
+    radial-gradient(ellipse at 86% 0%, rgba(105, 129, 98, 0.08), transparent 34rem),
+    #101812;
+  color: var(--ink);
+}
+
+h1,
+h2 {
+  color: #eeeade;
+  font-family: 'Fraunces', Georgia, serif;
+  font-weight: 500;
+  letter-spacing: -0.025em;
+}
+
+h1 {
+  max-width: 760px;
+  font-size: clamp(42px, 5.5vw, 62px);
+  line-height: 1.08;
+}
+
+h2 {
+  font-size: 27px;
+}
+
+.site-header {
+  border-bottom-color: #2b382e;
+  background: rgba(16, 24, 18, 0.94);
+}
+
+.site-nav {
+  width: min(100% - 48px, 1160px);
+  min-height: 82px;
+}
+
+.brand-link {
+  gap: 12px;
+  color: #eeeade;
+  font-family: 'Fraunces', Georgia, serif;
+}
+
+.brand-copy {
+  display: grid;
+  gap: 1px;
+}
+
+.brand-name {
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  line-height: 1.2;
+}
+
+.brand-caption {
+  color: #a7b2a5;
+  font-family: 'DM Sans', 'Segoe UI', sans-serif;
+  font-size: 10px;
+  letter-spacing: 0.03em;
+  line-height: 1.3;
+}
+
+.brand-mark {
+  border-color: #65795f;
+  background: #96b197;
+  color: #12241a;
+}
+
+.brand-mark__bonds,
+.brand-mark__satellites {
+  stroke: #23402b;
+  fill: #23402b;
+}
+
+.brand-mark__center {
+  fill: #23402b;
+}
+
+.brand-mark__carbon {
+  fill: #e8ede1;
+}
+
+.nav-links {
+  gap: 5px;
+}
+
+.nav-link {
+  padding: 9px 14px;
+  color: #b2b9ae;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.nav-link:hover,
+.nav-link--active {
+  background: #2b3b2e;
+  color: #dce5d6;
+}
+
+.page-content {
+  width: min(100% - 48px, 1080px);
+  padding: 66px 0 96px;
+}
+
+.page-content--wide {
+  width: min(100% - 48px, 1160px);
+}
+
+.page-heading {
+  margin-bottom: 38px;
+}
+
+.eyebrow {
+  color: #b4c3a9;
+  font-family: 'DM Sans', 'Segoe UI', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.page-intro {
+  max-width: 580px;
+  margin-top: 17px;
+  color: #b2b9ae;
+  font-size: 16px;
+}
+
+.metric-card {
+  min-height: 184px;
+  padding: 28px 30px;
+  border-color: #354438;
+  border-radius: 15px;
+  box-shadow: none;
+}
+
+.metric-card--mint {
+  background:
+    linear-gradient(135deg, #1d2b21, #19251d);
+}
+
+.metric-card--sky {
+  background:
+    linear-gradient(135deg, #1c2924, #19251d);
+}
+
+.metric-label,
+.metric-note {
+  color: #b2b9ae;
+}
+
+.metric-value {
+  color: #a8c0a3;
+  font-family: 'DM Sans', 'Segoe UI', sans-serif;
+  font-size: 42px;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+}
+
+.metric-value span {
+  color: #b2b9ae;
+  font-family: 'DM Sans', 'Segoe UI', sans-serif;
+}
+
+.metric-value--status {
+  color: #a8c0a3;
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 34px;
+  letter-spacing: -0.025em;
+}
+
+.metric-value--over-goal,
+.weekly-goal-storage-message {
+  color: #ff9a79;
+}
+
+.weekly-goal-section {
+  margin-top: 20px;
+}
+
+.weekly-goal-panel,
+.analytics-panel,
+.habit-form {
+  border: 1px solid #354438;
+  border-radius: 15px;
+  background: #19251d;
+  box-shadow: none;
+}
+
+.weekly-goal-panel {
+  gap: 25px;
+  padding: 28px;
+}
+
+.weekly-goal-guide,
+.food-estimator {
+  border-color: #354438;
+  border-radius: 12px;
+  background: #151f18;
+}
+
+.weekly-goal-guide-title,
+.weekly-goal-us-average strong,
+.weekly-goal-suggestions li strong,
+.weekly-goal-us-average a {
+  color: #a8c0a3;
+}
+
+.weekly-goal-guide-intro,
+.weekly-goal-intro,
+.weekly-goal-us-average,
+.weekly-goal-suggestions li,
+.weekly-goal-storage-message {
+  color: #b2b9ae;
+}
+
+.weekly-goal-suggestions button,
+.secondary-button {
+  border-color: #526653;
+  border-radius: 9px;
+  background: #26352a;
+  color: #c3d0bd;
+}
+
+.weekly-goal-suggestions button:hover,
+.secondary-button:hover:not(:disabled) {
+  background: #304233;
+}
+
+.weekly-goal-us-average,
+.activity-row + .activity-row,
+.form-step-heading {
+  border-color: #253a2e;
+}
+
+.weekly-goal-form .form-field label,
+.form-field label,
+.category-field legend {
+  color: #dce8df;
+}
+
+.form-field input,
+.form-field select,
+.form-field textarea {
+  border-color: #435347;
+  border-radius: 10px;
+  background-color: #131d16;
+  color: #eeeade;
+}
+
+.form-field input::placeholder,
+.field-hint,
+.optional-label {
+  color: #9da99c;
+}
+
+.form-field input:focus,
+.form-field select:focus,
+.form-field textarea:focus {
+  border-color: #8ca68b;
+  box-shadow: 0 0 0 3px rgba(150, 177, 151, 0.16);
+}
+
+.category-option {
+  border-color: #435347;
+  border-radius: 10px;
+  background: #131d16;
+  color: #b2b9ae;
+}
+
+.category-option:hover {
+  border-color: #788c75;
+}
+
+.category-option--selected,
+.category-option--transport.category-option--selected,
+.category-option--energy.category-option--selected,
+.category-option--diet.category-option--selected,
+.category-option--food.category-option--selected,
+.category-option--waste.category-option--selected {
+  border-color: #7d987c;
+  background: #2a3a2d;
+  color: #d3dfca;
+}
+
+.form-step-number {
+  border-radius: 9px;
+  background: #2a3a2d;
+  color: #c3d0bd;
+}
+
+.form-step-title,
+.food-estimator-title {
+  color: #edf5ee;
+}
+
+.form-step-note,
+.food-estimator-intro,
+.meal-photo-preview,
+.privacy-consent,
+.meal-estimate li,
+.meal-estimate-confidence,
+.quantity-unit {
+  color: #b2b9ae;
+}
+
+.meal-estimate {
+  border-color: #435347;
+  background: #131d16;
+}
+
+.meal-estimate-title,
+.impact-preview-factor-name {
+  color: #e2e5d9;
+}
+
+.form-error {
+  border-color: #673c31;
+  background: #2b1915;
+  color: #ffb09a;
+}
+
+.form-error span {
+  background: #543026;
+}
+
+.primary-button {
+  border-radius: 10px;
+  background: #8ca68b;
+  color: #142017;
+}
+
+.primary-button:hover {
+  background: #a2b99e;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+.impact-preview {
+  border-color: #435347;
+  border-radius: 15px;
+  background:
+    linear-gradient(145deg, #243329, #19251d 74%);
+}
+
+.impact-preview-orb {
+  border-color: rgba(190, 208, 183, 0.14);
+}
+
+.impact-preview-kicker {
+  color: #c2cfb7;
+  font-family: 'DM Sans', 'Segoe UI', sans-serif;
+  letter-spacing: 0.06em;
+}
+
+.impact-preview-value {
+  color: #c6d3bc;
+  font-family: 'Fraunces', Georgia, serif;
+  letter-spacing: -0.025em;
+}
+
+.impact-preview-value span,
+.impact-preview-description,
+.impact-preview-factor-label,
+.impact-preview-footnote {
+  color: #b2b9ae;
+}
+
+.impact-preview-divider {
+  background: rgba(190, 208, 183, 0.18);
+}
+
+.activity-section,
+.logged-section {
+  margin-top: 52px;
+}
+
+.activity-list {
+  border-color: #354438;
+  border-radius: 14px;
+  background: #19251d;
+  box-shadow: none;
+}
+
+.activity-row {
+  min-height: 78px;
+}
+
+.activity-title {
+  color: #e8e7dc;
+}
+
+.activity-value {
+  color: #bed0b7;
+  font-family: 'DM Sans', 'Segoe UI', sans-serif;
+  font-size: 12px;
+}
+
+.category-tag,
+.entry-count {
+  border: 1px solid #304538;
+  background: #18291e;
+  color: #c0d0c3;
+}
+
+.category-tag--transport { background: #172a2c; color: #8dd5df; }
+.category-tag--energy { background: #302719; color: #f0bf67; }
+.category-tag--diet,
+.category-tag--food { background: #26372a; color: #c3d0bd; }
+.category-tag--waste { background: #282131; color: #c5a8f3; }
+
+.empty-state {
+  border-color: #435347;
+  border-radius: 14px;
+  background: #19251d;
+  color: #b2b9ae;
+}
+
+.analytics-panel {
+  padding: 30px;
+}
+
+.category-pie__hole {
+  background: #19251d;
+  color: #eeeade;
+  box-shadow: inset 0 0 0 1px #435347;
+}
+
+.category-pie__unit,
+.category-pie__value {
+  color: #b2b9ae;
+}
+
+.category-pie__label {
+  color: #dce1d6;
+}
+
+.weekly-emissions-chart__gridline {
+  stroke: #293d30;
+}
+
+.weekly-emissions-chart__tick,
+.weekly-emissions-chart__week-label,
+.weekly-emissions-chart__axis-label {
+  fill: #aeb8a9;
+  font-family: 'DM Sans', 'Segoe UI', sans-serif;
+}
+
+.weekly-emissions-chart__bar {
+  fill: #96b197;
+}
+
+.weekly-emissions-chart__bar:hover {
+  fill: #b4c5ae;
+}
+
+.weekly-emissions-chart__scroll:focus-visible,
+.primary-button:focus-visible,
+.category-option:focus-visible,
+.secondary-button:focus-visible,
+.text-button:focus-visible {
+  outline-color: #96b197;
+}
+
+.text-button {
+  color: #b4c3a9;
+}
+
+.app-status {
+  display: grid;
+  min-height: 100vh;
+  padding: 32px 24px;
+  place-items: center;
+}
+
+.app-status-card {
+  width: min(100%, 680px);
+  padding: clamp(28px, 6vw, 56px);
+  border: 1px solid #354438;
+  border-radius: 16px;
+  background:
+    linear-gradient(145deg, #1d2b21, #19251d);
+  box-shadow: var(--shadow-soft);
+}
+
+.app-status-card h1 {
+  font-size: clamp(40px, 6vw, 60px);
+}
+
+.app-status-note {
+  margin-top: 24px;
+  padding: 16px;
+  border: 1px solid #435347;
+  border-radius: 10px;
+  background: #131d16;
+  color: #c0c5ba;
+  font-size: 14px;
+}
+
+.app-status-note code {
+  color: #c3d0bd;
+  font-family: 'DM Sans', 'Segoe UI', sans-serif;
+  font-size: 0.9em;
+}
+
+@media (max-width: 640px) {
+  .site-nav {
+    width: min(100% - 32px, 1160px);
+    min-height: 72px;
+  }
+
+  .page-content,
+  .page-content--narrow,
+  .page-content--wide {
+    width: min(100% - 36px, 1080px);
+    padding: 48px 0 68px;
+  }
+
+  .brand-name {
+    font-size: 14px;
+  }
+
+  .brand-caption {
+    font-size: 8px;
+  }
+}
+
+@media (max-width: 390px) {
+  .site-nav {
+    width: calc(100% - 24px);
+  }
+
+  .brand-link {
+    gap: 6px;
+  }
+
+  .brand-name {
+    font-size: 12px;
+    letter-spacing: 0.01em;
+  }
+
+  .brand-caption {
+    font-size: 7px;
+  }
+}
