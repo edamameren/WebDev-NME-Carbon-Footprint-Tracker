@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { FunctionsHttpError } from '@supabase/supabase-js';
 import { getSupabaseClient } from '../lib/supabase';
 import type { EmissionFactor, HabitLog, NewHabitLog } from '../types/footprint';
 import { categoryLabel } from '../utils/categoryLabel';
@@ -58,6 +59,26 @@ function isMealEstimate(value: unknown): value is MealEstimate {
     value.totalKgCo2e <= 100 &&
     (confidence === 'low' || confidence === 'medium' || confidence === 'high')
   );
+}
+
+async function getFunctionErrorMessage(error: Error): Promise<string> {
+  if (!(error instanceof FunctionsHttpError) || !(error.context instanceof Response)) {
+    return error.message;
+  }
+
+  const response = error.context;
+  let message: string | undefined;
+  try {
+    const body: unknown = await response.clone().json();
+    if (body && typeof body === 'object') {
+      if ('error' in body && typeof body.error === 'string') message = body.error;
+      else if ('message' in body && typeof body.message === 'string') message = body.message;
+    }
+  } catch {
+    // Keep the HTTP status as a useful fallback for non-JSON responses.
+  }
+
+  return message || `${error.message} (HTTP ${response.status})`;
 }
 
 function categoryClass(category: string): string {
@@ -160,7 +181,9 @@ export function LogHabitView({ logs, factors, onAddLog }: LogHabitViewProps) {
       const { data, error: invokeError } = await supabase.functions.invoke('estimate-meal-carbon', {
         body: { imageDataUrl, mealNote: mealNote.trim() },
       });
-      if (invokeError) throw new Error(invokeError.message);
+      if (invokeError) {
+        throw new Error(await getFunctionErrorMessage(invokeError));
+      }
       if (!isMealEstimate(data)) {
         throw new Error('The meal analysis returned an unexpected result. Please try again.');
       }
